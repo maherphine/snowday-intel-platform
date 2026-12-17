@@ -1,0 +1,155 @@
+/* Living-room display. The stage and every page have fixed bounds. */
+:root{color-scheme:dark;--ink:#f4f8ff;--soft:#b3c7e5;--accent:#66e6f3;--line:#88b6e337;--gold:#ffcf73;--green:#82e6b2;--navy:#07142c}
+*{box-sizing:border-box}
+body{margin:0;background:#050e21;color:var(--ink);font:500 2.65vh/1.28 "Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
+[hidden]{display:none!important}
+#station{height:100vh;display:flex;flex-direction:column;padding:2.9vh 3.6vw 2.3vh;background:radial-gradient(ellipse at 75% 0,#19335a 0,transparent 58%),linear-gradient(135deg,#0b2040,#061026 78%);gap:1.7vh}
+header,footer,.brand,.right,.heading,.temperature,.ribbon,.watch-top,nav,#controls,.row,.road-map-legend,.site,.site div,.kicker,.corridor-card .heading{display:flex;align-items:center}
+header,footer,.heading,.row,.site,.watch-top{justify-content:space-between}
+header,footer,.ribbon,.track,#decisionBanner{flex:none}
+header{height:6.1vh;gap:1.65vw}
+.brand{font-size:3.9vh;font-weight:800;letter-spacing:-.055em;line-height:1}
+.brand span{color:var(--accent);font-weight:500;margin-left:.17em}
+.brand svg{width:4.8vh;height:4.8vh;margin-right:.6vw;stroke:var(--accent);stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#district{margin-right:auto;border-left:1px solid #8197b5;padding-left:1.65vw;font-size:2.55vh;color:#d6e3f6}
+.right{gap:1.5vw;font-size:2.3vh}
+#source{color:var(--soft)}
+#source:before{content:"";display:inline-block;width:.87vh;height:.87vh;border-radius:50%;background:var(--gold);margin:0 .5vw .23vh 0}
+#source[data-online=true]:before{background:var(--green);box-shadow:0 0 1.5vh #68ffcc99}
+time{font-weight:650;font-size:3.4vh;letter-spacing:-.03em}
+#decisionBanner{background:#ffcc68;color:#14213b;padding:1vh 1.5vw;font-size:2.85vh;font-weight:800;border-radius:1vh}
+#decisionBanner.reported{background:#b3dcff}
+main{position:relative;min-height:0;flex:1;isolation:isolate;background:linear-gradient(118deg,#132f54,#0c1f3d);border-radius:2.4vh;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line),0 1vh 3vh #01091644}
+.screen{position:absolute;inset:0;padding:3.2vh 2.5vw;display:flex;flex-direction:column;gap:1.35vh;overflow:hidden;animation:arrive .4s ease-out}
+@keyframes arrive{from{opacity:.45;transform:translateY(.7vh)}}
+h1,p{margin:0}h1{font-weight:700;font-size:5.5vh;line-height:1.08;letter-spacing:-.043em}
+small,.watch-badge{font-size:2vh;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.104em}
+p,.watch-checked,.watch-coverage,#observation,#stamp{color:var(--soft);font-size:2.16vh;line-height:1.36}
+#overview{isolation:isolate;padding:0;display:grid;grid-template-rows:1fr auto;gap:0;background:#112d51}
+#landscape,#landscape:after,#landscape svg{position:absolute;inset:0;width:100%;height:100%}
+#landscape{bottom:24%;height:auto;z-index:-1}
+#landscape svg{height:112%}
+#landscape:after{content:"";background:linear-gradient(90deg,#061831f7 0%,#08234ad9 24%,#0b265427 58%,transparent 82%),linear-gradient(0deg,#08193277,transparent 33%)}
+.now{align-self:center;padding:1.8vh 3vw;display:flex;flex-direction:column;align-items:flex-start;gap:.5vh}
+#nowLabel{color:#c7faff;font-size:2.35vh}
+.temperature{gap:1.3vw;height:17vh}
+#temp{font-size:17.2vh;font-weight:650;line-height:1;letter-spacing:-.08em}
+#symbol svg{height:12vh;width:12vh;display:block;filter:drop-shadow(0 .6vh 1vh #07255250)}
+#condition{font-size:4.6vh;max-width:54vw;line-height:1.04}
+#observation{color:#e2edff;margin-top:.65vh;font-size:2.35vh;text-shadow:0 2px 4px #051a35}
+#hourly{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:linear-gradient(120deg,#132e51,#0d213f);padding:2.15vh .6vw;border-top:1px solid #a9deff64;min-height:15vh}
+.hour{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.55vh .85vw;text-align:center;border-right:1px solid var(--line)}
+.hour:last-child{border:0}
+.hour>span,.hour>em{grid-column:1/-1;font-style:normal;font-size:2.25vh;color:#cfdef6}
+.hour>em{font-size:1.9vh;line-height:1.15;max-width:13vw}
+.hour>b{font-size:4.25vh;letter-spacing:-.045em}
+.hour>svg{width:5.3vh;height:5.3vh}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:2.5vw;min-height:0;flex:1}
+.side{border-left:1px solid var(--line);padding-left:2.35vw;min-width:0;display:flex;flex-direction:column;gap:1.4vh;justify-content:center}
+#radarView{padding:1.5vh 2vw}
+#radarView .split{grid-template-columns:1fr 1fr;gap:1.6vw}
+#radarView .side{gap:.9vh}
+#radarView h1{font-size:4.25vh}
+#districtMap .split{grid-template-columns:1.45fr 1fr}
+#ruralMap .row{font-size:2.65vh;padding:2.2vh 0}
+#ruralMap .row span:last-child{text-transform:capitalize;color:var(--accent)}
+#snowRange{font-size:7.4vh;color:var(--accent);letter-spacing:-.04em;line-height:1.1}
+#snowSummary{font-size:3.65vh;line-height:1.13}
+#snowNote,#guidance>p{font-size:2.32vh}
+.loop-panel{min-width:0;min-height:0;position:relative;display:grid;place-items:center}
+#radar{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#radarMessage{text-align:center}
+.map-panel,#operationsMap{display:flex;flex-direction:column;gap:.88vh;min-height:0;min-width:0}
+.map-panel h1{font-size:4.1vh}
+#operationsMap{flex:1}
+.road-map-svg{width:100%;height:0;flex:1;min-height:0;background-color:#091d36;background-image:linear-gradient(#629aca16 1px,transparent 1px),linear-gradient(90deg,#629aca16 1px,transparent 1px);background-size:3.6vh 3.6vh;border-radius:1.2vh}
+.road-map-bg{fill:transparent}.road-map-boundary{fill:#7bb9f21c;stroke:#a4caff;stroke-width:2;stroke-dasharray:6 5}
+.road-map-line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.road-map-label{fill:#fff;font:bold 23px sans-serif;paint-order:stroke;stroke:#081831;stroke-width:6px;stroke-linejoin:round}
+.road-map-marker circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.road-map-marker .rural-marker{fill:var(--gold)}
+.road-map-legend{gap:.75vw;flex-wrap:wrap;text-transform:capitalize;font-size:2vh}
+.road-map-legend i{display:inline-block;width:1.05vw;height:1.05vw;border-radius:30%;margin-right:.35vw;vertical-align:middle}
+.road-map-status{font-size:1.96vh}.road-map-radar.is-stale{opacity:.25}
+#sites{display:grid;gap:.45vh}
+.site{border-bottom:1px solid var(--line);padding:1vh 0;gap:.8vw;justify-content:space-between}
+.site div{flex-direction:column;align-items:flex-start;gap:.4vh}
+.site b{font-size:2.86vh}
+.site span{font-size:2.06vh;color:var(--soft)}
+.site strong{font-size:4.55vh;letter-spacing:-.04em}
+.row{gap:1vw;border-bottom:1px solid var(--line);padding:1.26vh 0;font-size:2.6vh;min-width:0}
+.row span:last-child{text-align:right;color:#d1e3ff}
+.row span:first-child{font-weight:650}
+.row span{min-width:0;overflow-wrap:anywhere}
+#drivers,#stress,#models,#decisionCoverage,#decisionReview{display:flex;flex-direction:column;justify-content:center}
+#drivers .row,#models .row{font-size:3.18vh;padding:1.65vh 0}
+#drivers .row span:last-child,#models .row span:last-child{color:var(--accent);font-weight:650}
+#briefing,#roads,#notes,#transport p{font-size:2.3vh;max-width:100%}
+#roadCount{color:var(--accent);font-size:2.6vh}
+#segments{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:1.7vh 1.1vw;min-height:0;flex:1;margin:.65vh 0}
+.corridor-card{display:flex;flex-direction:column;justify-content:center;gap:1vh;background:#07193499;padding:1.3vh 1.45vw;border-left:.48vh solid var(--tone,var(--soft));border-radius:0 1.25vh 1.25vh 0;min-width:0}
+.corridor-card b{font-size:3.35vh;letter-spacing:-.035em}
+.corridor-card .heading{gap:1vw}
+.corridor-card em{font-size:2.24vh;color:var(--tone,var(--soft));font-style:normal;font-weight:700;white-space:nowrap;}
+.corridor-card span{font-size:2.23vh;color:#dfeaff}
+.corridor-card p{font-size:2.32vh;color:var(--tone,var(--soft))}
+#checkpoints{flex:1;display:grid;align-content:stretch;min-height:0}
+#checkpoints .row{display:grid;grid-template-columns:1.15fr .9fr .9fr 1fr 1.05fr;padding:.18vh 1vw;font-size:2.5vh}
+#checkpoints .row:first-child{font-size:2.15vh;color:var(--accent);border:0}
+#checkpoints .row span:last-child{text-align:left}
+#checkpoints .row:nth-child(even){background:#0a1c3875}
+#decisionClock{font-size:2.42vh;color:var(--gold)}
+.evidence{grid-template-columns:1fr 1.05fr}
+#decisionCoverage .row{font-size:2.24vh}
+#decisionCoverage .row span:first-child{flex-basis:38%;flex-shrink:0}
+.review-item{font-size:2.35vh;line-height:1.32;margin:.72vh 0}
+.review-label{color:var(--gold);font-size:1.92vh;font-weight:bold;margin-right:.7vw}
+#regional{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:3vw;flex:1;min-height:0}
+#regional .row{font-size:2.72vh;padding:.8vh .45vw}
+#regional .report span:last-child{color:var(--gold);font-weight:700}
+#regional .row span:first-child{flex-shrink:0;max-width:56%}
+.ribbon{gap:1.35vw;padding:0 .5vw;min-height:12.3vh}
+#prob{font-size:8.6vh;line-height:1;letter-spacing:-.065em;color:var(--accent);font-weight:750;min-width:7vw}
+.estimate{display:flex;flex-direction:column;gap:.25vh;min-width:24vw;max-width:32vw}
+.estimate b{font-size:3.15vh;letter-spacing:-.025em}
+#state{color:var(--soft);font-size:2.02vh}
+#watch{flex:1;min-width:0;border-left:1px solid var(--line);padding-left:2vw}
+.watch-badge{font-size:1.92vh;letter-spacing:.07em}
+.watch-title{font-size:2.95vh;font-weight:700;letter-spacing:-.02em;margin:.28vh 0}
+.watch-coverage,.watch-checked{font-size:2vh}
+.watch-partial .watch-badge,.watch-report .watch-badge,.is-stale,.watch-unavailable .watch-badge,#state.stale{color:var(--gold)}
+footer{font-size:2.16vh;border-top:1px solid var(--line);padding-top:1.25vh;gap:1vw}
+nav,#controls{gap:1.55vw}
+button,a{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+nav button{color:#afc4e2;position:relative;font-weight:600}
+nav button[aria-current=true]{color:var(--accent)}
+nav button[aria-current=true]:before{content:"";position:absolute;left:0;right:0;top:-1.34vh;height:.37vh;background:var(--accent)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#controls{display:none}
+.web #controls{display:flex;gap:.85vw;font-size:1.9vh}
+.web #controls button,.web #controls a{color:#d7eaff}
+.web #previous,.web #next{font-size:3.2vh}
+.web nav{gap:1.17vw}
+#page{color:var(--soft);white-space:nowrap}
+.track{height:.35vh;background:#2d4164;border-radius:3px;overflow:hidden}
+#progress{height:100%;background:var(--accent);transform-origin:left;animation:play 25s linear forwards}
+@keyframes play{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.screen,#progress{animation:none}}
+@media(max-aspect-ratio:3/2){body{font-size:1.55vw}#station{padding:2vw;gap:1vw}nav{gap:1vw}.web nav{gap:.8vw}footer,.web #controls{font-size:1.38vw}#district{font-size:1.65vw}#source{font-size:1.35vw}h1{font-size:3.2vw}.row,#drivers .row,#models .row,#regional .row{font-size:1.9vw}.corridor-card b{font-size:2.1vw}.watch-title{font-size:1.95vw}}
+@media(max-aspect-ratio:1/1){#station{width:100vw;height:100vh;justify-content:center}header,.ribbon,footer,main{width:100%}main{max-height:55vw}#station{font-size:1.6vw}.brand{font-size:3vw}#district{display:none}.right{margin-left:auto}time{font-size:2.3vw}.ribbon{min-height:0}#prob{font-size:5vw}.estimate b{font-size:2vw}#state,small,.watch-badge,.watch-checked,.watch-coverage{font-size:1.3vw}.screen{padding:2vw}.now{padding:1vw 3vw}#temp{font-size:11vw}.temperature{height:11vw}#symbol svg{height:9vw}#condition{font-size:3vw}#observation,#nowLabel,.hour>span,.hour>em{font-size:1.4vw}.hour>b{font-size:3vw}.hour>svg{height:3vw;width:3vw}#hourly{padding:1vw;min-height:0}.hour{gap:.3vw}.map-panel h1,.site b{font-size:2vw}.site strong{font-size:3vw}.site span,p,.road-map-status,#briefing,#roads,#notes,#transport p,#checkpoints .row,#checkpoints .row:first-child,.corridor-card span,.corridor-card p,.corridor-card em,#decisionCoverage .row,.review-item,#decisionClock,#snowNote,#snowSummary{font-size:1.42vw}.row,#drivers .row,#models .row{padding:.4vw 0}}
+.low{color:var(--green)}.medium{color:var(--gold)}.high{color:#ff9485}
+#models .row{position:relative}
+#models .row:after{content:"";position:absolute;bottom:-1px;left:0;height:.4vh;border-radius:.3vh;width:var(--snow,0);background:var(--accent)}
+#brief .row,#decisionReview{line-height:1.23}
+#brief .row{padding:.93vh 0}
+#watch.watch-report .watch-coverage{font-size:1.9vh}
+#station:has(#decisionBanner:not([hidden])) .screen:not(#overview){padding:2vh 2.5vw;gap:1vh}
+#station:has(#decisionBanner:not([hidden])) #decisionCoverage .row{padding:.6vh 0}
+#station:has(#decisionBanner:not([hidden])) .review-item{font-size:2.15vh}
+
+#trialRows{display:flex;flex-direction:column;justify-content:center}
+#trialRows .row{font-size:min(3.35vh,1.9vw);padding:2.4vh 0;gap:1vw}
+#trialRows .row span:last-child{font-weight:700;color:var(--accent)}
+#trialPublished{font-size:12vh;color:var(--accent);line-height:1}
+#trialNote,#trials>p{font-size:2.5vh}
+#trialRange{font-size:3vh}

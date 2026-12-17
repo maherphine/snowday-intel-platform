@@ -1,0 +1,6 @@
+**
+!docs/
+!docs/*
+!scripts/
+!scripts/demo.mjs
+!Dockerfile

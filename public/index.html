@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SnowDay Intel</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <small id="district">FRANCIS HOWELL SCHOOL DISTRICT</small>
+        <h1><svg viewBox="0 0 44 44" aria-hidden="true"><path id="twig" d="M22 2v40M15 7l7 7 7-7M15 37l7-7 7 7"/><use href="#twig" transform="rotate(60 22 22)"/><use href="#twig" transform="rotate(-60 22 22)"/></svg> SnowDay <em>Intel</em></h1>
+      </div>
+      <nav>
+        <a id="tv" href="?tv">Watch TV mode</a>
+        <button id="refresh">Refresh feeds</button>
+        <button id="full">Full screen</button>
+      </nav>
+    </header>
+    <details class="diagnostics"><summary>System status</summary><div id="service-health" class="service-health" role="status" aria-live="polite">Checking connections…</div></details>
+    <div id="status" role="status">Connecting…</div>
+    <section id="decisionBanner" class="decision-banner" hidden aria-live="polite"></section>
+    <main>
+      <section class="front">
+        <div id="local-sky">
+          <div id="sky" aria-hidden="true"></div>
+          <small id="local-station">ST. CHARLES · NWS HOURLY FORECAST</small>
+          <div id="local-now">Checking weather…</div>
+          <div id="local-description"></div>
+          <div id="local-hours"></div>
+        </div>
+        <div class="front-score">
+          <article>
+            <small id="target">NEXT WEEKDAY</small>
+            <div id="prediction">Checking evidence…</div>
+            <button id="history-note" hidden></button>
+          </article>
+        </div>
+      </section>
+      <section class="two">
+          <article>
+            <small>DISTRICT WATCH · NEXT SCHOOL DAY</small>
+            <div id="monitor" role="status" aria-live="polite"></div>
+          </article>
+          <article>
+            <small>RURAL TRANSPORTATION</small>
+            <div id="routes"></div>
+          </article>
+      </section>
+      <section class="two maps">
+      <article class="road-map-card operations-map" aria-label="Regional weather and road operations">
+        <div class="road-map-heading">
+          <div>
+            <small>FRANCIS HOWELL REGION · WEATHER AND ROADS</small>
+            <h2>Regional operations map</h2>
+          </div>
+          <a href="https://radar.weather.gov/" target="_blank" rel="noopener">NWS radar ↗</a>
+        </div>
+        <div id="road-map" aria-live="polite">Loading regional conditions…</div>
+      </article>
+        <article class="map">
+          <small>ST. LOUIS &nbsp; / &nbsp; NWS RADAR</small
+          ><a href="https://radar.weather.gov/" target="_blank"
+            ><img id="radar" hidden alt="St. Louis animated radar"
+          /></a>
+          <div id="radarTime"></div>
+        </article>
+      </section>
+      <article
+        id="decision-brief"
+        class="decision-brief"
+        aria-label="Decision support briefing"
+      >
+        <div class="brief-header">
+          <div>
+            <small>DECISION SUPPORT · NOT A CLOSURE CALL</small>
+            <h2>Early-morning briefing</h2>
+          </div>
+          <div id="brief-clock" class="brief-clock">
+            <b>Preparing review timeline…</b>
+          </div>
+        </div>
+        <div id="brief-content" class="brief-content">
+          <p>Waiting for the live weather, calendar and road-report snapshot.</p>
+        </div>
+      </article>
+      <div class="detail">
+        <section id="lab" aria-label="Forecast research">
+          <div class="lab-heading">
+            <div>
+              <small>Research · separate from the published estimate</small>
+              <h2>Storm intelligence</h2>
+            </div>
+            <span id="lab-health" role="status">Reading evidence…</span>
+          </div>
+          <nav class="lab-switch" aria-label="Research views">
+            <button data-panel="watch" aria-pressed="false">Storm watch</button>
+            <button data-panel="travel" aria-pressed="true">
+              Travel windows
+            </button>
+            <button data-panel="planning" aria-pressed="false">Admin simulator</button>
+            <button data-panel="range" aria-pressed="false">
+              Storm scenarios
+            </button>
+            <button data-panel="patterns" aria-pressed="false">
+              Past storms
+            </button>
+            <button data-panel="behavior" aria-pressed="false">
+              Decision timing
+            </button>
+            <button data-panel="accuracy" aria-pressed="false">
+              Performance
+            </button>
+          </nav>
+          <div id="lab-view"></div>
+          <details id="explorer">
+            <summary>Search regional evidence</summary>
+            <form id="lookup">
+              <input
+                id="query"
+                aria-label="District, date or status"
+                placeholder="District, date or status"
+              />
+              <select id="tier" aria-label="Evidence filter">
+                <option value="">All evidence</option>
+                <option value="verified">Substantiated</option>
+                <option value="reports">Reports only</option>
+                <option value="core">Core districts</option>
+                <option value="correction">Corrections</option></select
+              ><button>Search</button>
+            </form>
+            <div id="hits"></div>
+            <button id="prev">Previous</button> <button id="next">Next</button>
+            <details>
+              <summary>Record a regional outcome</summary>
+              <p>
+                For Francis Howell use the district decision form. Check the
+                calendar and district-wide outcome against a primary source. A
+                missing notice does not prove school opened.
+              </p>
+              <form id="verify">
+                <label
+                  >District
+                  <select id="system" required></select
+                ></label>
+                <label
+                  >School day <input id="eventDay" type="date" required
+                /></label>
+                <label
+                  >Outcome
+                  <select id="eventStatus" required>
+                    <option value="">Choose</option>
+                    <option>Open</option>
+                    <option>Closed</option>
+                    <option>AMI</option>
+                    <option>Delayed</option>
+                    <option>Early release</option>
+                  </select></label
+                >
+                <label
+                  >Weather disruption
+                  <select id="cause" required>
+                    <option value="">Choose</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                  </select></label
+                >
+                <label
+                  >Public source
+                  <input type="url" id="proof" required placeholder="https://"
+                /></label>
+                <label
+                  >Optional first notice (include UTC offset)
+                  <input id="firstTime" placeholder="2025-01-05T18:30-06:00"
+                /></label>
+                <label
+                  ><input type="checkbox" id="firstVerified" /> I verified the
+                  earliest public notice across the channels reviewed below</label
+                >
+                <fieldset class="channel-checks">
+                  <legend>Channels reviewed</legend>
+                  <label><input type="checkbox" name="regionalAnnouncementChannel" value="email" /> Email</label>
+                  <label><input type="checkbox" name="regionalAnnouncementChannel" value="text" /> Text</label>
+                  <label><input type="checkbox" name="regionalAnnouncementChannel" value="phone" /> Phone</label>
+                  <label><input type="checkbox" name="regionalAnnouncementChannel" value="website" /> Website</label>
+                  <label><input type="checkbox" name="regionalAnnouncementChannel" value="facebook" /> Facebook</label>
+                  <label><input type="checkbox" name="regionalAnnouncementChannel" value="x" /> X</label>
+                  <label><input type="checkbox" name="regionalAnnouncementChannel" value="other" /> Other</label>
+                </fieldset>
+                <label
+                  ><input type="checkbox" id="scheduled" required /> I verified
+                  the scheduled school day and actual outcome</label
+                >
+                <button>Save local review</button>
+              </form>
+              <p id="saved" role="status"></p>
+            </details>
+          </details>
+        </section>
+        <article>
+          <small>Operations briefing</small>
+          <p id="briefing"></p>
+          <small>Local forecast review</small>
+          <p id="analysis"></p>
+          <details>
+            <summary>Local review · six perspectives</summary>
+            <div id="roles"></div>
+            <p>
+              One local model with rule-based evidence checks. These notes
+              cannot change the forecast.
+            </p>
+          </details>
+          <button id="alerts">Enable browser alerts</button>
+          <span id="alertState" role="status"></span>
+        </article>
+        <article>
+          <small>Regional district watch · KSDK</small>
+          <div id="regional"></div>
+          <p class="muted">
+            Listings are unconfirmed. No listing does not establish an open day.
+          </p>
+        </article>
+        <article>
+          <small>Forecast movement</small>
+          <div id="trend"></div>
+        </article>
+        <div class="two">
+          <article>
+            <small>MoDOT • reported conditions</small>
+            <div id="roadDetail"></div>
+          </article>
+          <article>
+            <small>Closure sources</small>
+            <div id="sources"></div>
+          </article>
+        </div>
+        <article>
+          <h2>Red-team review</h2>
+          <div id="review"></div>
+        </article>
+        <article>
+          <small>Snow forecasts · midnight to 9 AM CT</small>
+          <div id="guidance"></div>
+          <p class="muted">
+            Each row is a different computer forecast. Each location shows snow in inches and
+            the overnight low in °F. The last column averages snow across the four locations.
+            The school estimate uses the National Weather Service forecast.
+            <a href="https://open-meteo.com/" target="_blank"
+              >Weather data by Open-Meteo ↗</a
+            >
+          </p>
+        </article>
+        <article>
+          <small>Historical replay · independent storm events</small>
+          <div id="calibration">Checking archive…</div>
+        </article>
+        <h2>NWS point forecasts</h2>
+        <article>
+          <small>Morning travel signals</small>
+          <div id="signals"></div>
+          <p class="muted">
+            Snow rates are hourly averages of forecast intervals. Refreeze flags
+            indicate wet weather followed by freezing air. Neither measures
+            pavement.
+          </p>
+        </article>
+        <div id="calendar"></div>
+        <div id="weather" class="weather"></div>
+        <details>
+          <summary>District coverage and model assumptions</summary>
+          <div class="two">
+            <div id="coverage"></div>
+            <div>
+              <p>
+                The St. Charles comparison point lies outside the generalized
+                2025 Census boundary. All four locations contribute to the
+                experimental model. New Melle and Defiance receive an additional
+                rural risk adjustment.
+              </p>
+              <p>
+                MoDOT reports cover selected FHSD-area segments of I-64, I-70,
+                MO 94, MO 364, and connector routes D, DD, K, and N. Feeder
+                roads, assigned bus routes, pavement, and treatment are
+                unverified. Reports expire after two hours. The road scenario
+                is evaluated separately; it does not change the live percentage.
+              </p>
+              <a
+                href="https://tigerweb.geo.census.gov/arcgis/rest/services/Generalized_ACS2025/School/MapServer/5"
+                >Census geography ↗</a
+              >
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>St. Louis forecast discussion</summary>
+          <div id="afd"></div>
+        </details>
+        <details>
+          <summary>Record district decision</summary>
+          <form id="decision">
+            <label>School date <input id="day" type="date" required /></label>
+            <label
+              >Known first announcement time (optional, PC local time)
+              <input id="announced" type="datetime-local"
+            /></label>
+            <label class="checkline"
+              ><input type="checkbox" id="announcementTimeVerified" /> I
+              confirmed this was the earliest public notice across the channels
+              checked below.</label
+            >
+            <fieldset class="channel-checks">
+              <legend>Announcement channels reviewed</legend>
+              <label><input type="checkbox" name="announcementChannel" value="email" /> Email</label>
+              <label><input type="checkbox" name="announcementChannel" value="text" /> Text</label>
+              <label><input type="checkbox" name="announcementChannel" value="phone" /> Phone</label>
+              <label><input type="checkbox" name="announcementChannel" value="website" /> District website</label>
+              <label><input type="checkbox" name="announcementChannel" value="facebook" /> Facebook</label>
+              <label><input type="checkbox" name="announcementChannel" value="x" /> X</label>
+              <label><input type="checkbox" name="announcementChannel" value="other" /> Other</label>
+            </fieldset>
+            <label
+              >Weather-related?
+              <select id="cause">
+                <option value="">Unknown</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select></label
+            >
+            <select id="outcome" required aria-label="Outcome">
+              <option value="">Choose outcome</option>
+              <option>Open</option>
+              <option>Delayed</option>
+              <option>Early release</option>
+              <option>AMI</option>
+              <option>Closed</option>
+            </select>
+            <label class="checkline"><input type="checkbox" id="attendanceConfirmed" />
+              For a past open day, I confirmed district-wide in-person attendance from the official source below.
+              A blank closure list is insufficient. Leave unknown notice times blank.</label>
+            <label
+              >Official announcement or source
+              <input id="source" required /></label
+            ><button>Confirm and save</button>
+            <p id="result" role="status"></p>
+          </form>
+        </details>
+        <details>
+          <summary>Prediction and outcome history</summary>
+          <p id="archive"></p>
+          <div id="archiveDays"></div>
+          <h2>Post-event reviews</h2>
+          <div id="reports"></div>
+          <h2>Local forecast ledger</h2>
+          <div id="history"></div>
+        </details>
+        <details>
+          <summary>Manual scenario worksheet</summary>
+          <p>
+            Enter reviewed scenario weights and conditional likelihood of no
+            in-person school. The weights must total 100%. Requires the current
+            forecast date and fresh evidence. Review rejects decreasing risk or
+            divergence over 35 points.
+          </p>
+          <label>Target school date <input id="date" type="date" /></label>
+          <table>
+            <thead>
+              <tr>
+                <th>Weather scenario</th>
+                <th>Weight %</th>
+                <th>No-in-person likelihood %</th>
+              </tr>
+            </thead>
+            <tbody id="scenarios"></tbody>
+          </table>
+          <label
+            >Evidence, uncertainty and counterarguments<textarea
+              id="rationale"
+              rows="3"
+              placeholder="Include fresh source timestamps, warm pavement, band placement, rural roads, and reasons for and against closure."
+            ></textarea></label
+          ><button id="save">Calculate & save forecast</button>
+          <p id="message" role="status"></p>
+          <div id="ledger"></div>
+        </details>
+      </div>
+    </main>
+    <footer>
+      Independent planning aid · Not affiliated with Francis Howell School
+      District · Times displayed in Central Time.
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

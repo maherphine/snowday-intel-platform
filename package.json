@@ -1,0 +1,19 @@
+{
+  "name": "snowday-intel-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
+    "coverage": "node --test --experimental-test-coverage",
+    "start": "node server.mjs",
+    "test": "node --test",
+    "archive": "node historical/cli.mjs",
+    "climate": "node historical/climate.mjs",
+    "preview:tv": "node tv/preview.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

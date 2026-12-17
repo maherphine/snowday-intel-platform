@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<title>SnowDay Intel · Francis Howell</title>
+<link rel="stylesheet" href="./display.css">
+</head>
+<body>
+<div id="station">
+  <header>
+    <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path id="twig" d="M22 2v40M15 7l7 7 7-7M15 37l7-7 7 7"/><use href="#twig" transform="rotate(60 22 22)"/><use href="#twig" transform="rotate(-60 22 22)"/></svg>SnowDay<span>Intel</span></div>
+    <div id="district">Francis Howell</div>
+    <div class="right"><span id="source">Connecting</span><time id="clock"></time></div>
+  </header>
+  <div id="decisionBanner" role="status" hidden></div>
+  <main>
+    <article id="overview" class="screen">
+      <div id="landscape" aria-hidden="true"></div>
+      <div class="now">
+        <small id="nowLabel">St. Charles · NWS</small>
+        <div class="temperature"><b id="temp">—</b><div id="symbol"></div></div>
+        <h1 id="condition">Getting the forecast</h1>
+        <div id="observation"></div>
+      </div>
+      <div id="hourly"></div>
+    </article>
+    <article id="radarView" class="screen" hidden>
+      <div class="split">
+        <div class="loop-panel">
+          <img id="radar" hidden alt="Animated St. Louis National Weather Service radar">
+          <p id="radarMessage">Loading the regional radar…</p>
+        </div>
+        <div class="side">
+          <small>National Weather Service · KLSX</small>
+          <h1>St. Louis radar</h1>
+          <p id="stamp">Waiting for the radar loop</p>
+          <div id="sites"></div>
+        </div>
+      </div>
+    </article>
+    <article id="districtMap" class="screen" hidden>
+      <div class="split">
+        <div class="map-panel"><h1>District road map</h1>
+          <div id="operationsMap">Loading regional data…</div>
+        </div>
+        <div class="side">
+          <small>MoDOT · State roads within 5 miles</small>
+          <h1>Rural roads</h1>
+          <div id="ruralMap"></div>
+          <p id="mapStamp"></p>
+          <p>MoDOT gives no observation times for these map lines. Check neighborhood bus routes separately.</p>
+        </div>
+      </div>
+    </article>
+    <article id="outlook" class="screen" hidden>
+      <small id="outlookDate"></small><h1>Morning outlook</h1>
+      <div class="split forecast"><div id="drivers"></div><div class="side"><small>Model sensitivity</small><div id="stress"></div></div></div>
+      <p id="briefing"></p>
+    </article>
+    <article id="corridors" class="screen" hidden>
+      <small>MoDOT · State-maintained routes</small>
+      <div class="heading"><h1>Highways &amp; rural connectors</h1><div id="roadCount"></div></div>
+      <div id="segments"></div><p id="roads"></p>
+    </article>
+    <article id="transport" class="screen" hidden>
+      <small>Evening to dismissal · Central time</small><h1>Travel windows</h1>
+      <div id="checkpoints"></div>
+      <p>* Earlier forecast. Evening snow covers four hours. Morning totals start at midnight. Risk uses forecast air and snow.</p>
+    </article>
+    <article id="trials" class="screen" hidden>
+      <small id="trialDate"></small>
+      <h1>Will school close or go remote?</h1>
+      <div class="split">
+        <div id="trialRows"></div>
+        <div class="side">
+          <small>Published estimate</small>
+          <strong id="trialPublished">—</strong>
+          <b id="trialRange"></b>
+          <p id="trialNote"></p>
+        </div>
+      </div>
+      <p>Experimental estimates · Follow district announcements for the official decision.</p>
+    </article>
+    <article id="guidance" class="screen" hidden>
+      <small id="snowDate">Midnight to 9 AM · Central time</small>
+      <h1>How much snow by 9 AM?</h1>
+      <div class="split forecast">
+        <div id="models"></div>
+        <div class="side">
+          <small>Forecast range</small>
+          <strong id="snowRange">—</strong>
+          <b id="snowSummary"></b>
+          <p id="snowNote"></p>
+        </div>
+      </div>
+      <p>Each forecast averages snowfall at four local points. The school estimate uses the National Weather Service forecast.</p>
+    </article>
+    <article id="brief" class="screen" hidden>
+      <small id="decisionBriefDate"></small><h1>Decision briefing</h1>
+      <div id="decisionClock"></div>
+      <div class="split evidence"><div id="decisionCoverage"></div><div class="side"><small>Checks &amp; conflicts</small><div id="decisionReview"></div></div></div>
+    </article>
+    <article id="districts" class="screen" hidden>
+      <small>Regional watch · KSDK</small><h1>Nearby districts</h1>
+      <div id="regional"></div><p id="notes"></p>
+    </article>
+  </main>
+  <section class="ribbon">
+    <div id="prob">—</div><div class="estimate"><small id="date">School day pending</small><b>AMI or closure</b><span id="state">Experimental estimate</span></div>
+    <div id="watch" role="status"></div>
+  </section>
+  <footer>
+    <nav id="tabs" aria-label="Views"></nav>
+    <div id="controls"><button id="previous" aria-label="Previous page">‹</button><button id="pause">Pause</button><button id="next" aria-label="Next page">›</button><button id="full">Full screen</button><a href="/">Dashboard</a></div>
+    <div id="page"></div>
+  </footer>
+  <div class="track"><div id="progress"></div></div>
+</div>
+<script type="module" src="./tv.mjs"></script>
+</body></html>

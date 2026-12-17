@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnowDay Intel · District outlook</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top right,#164568,#07182f 68%);min-height:100svh;color:#eff8ff;font:16px/1.5 system-ui;margin:auto;padding:5vh 6vw;max-width:760px}
+header{font-weight:800;font-size:25px}em,small{font-style:normal;color:#87ebf2}small{letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+section{border:1px solid #4985a655;border-radius:24px;padding:22px;margin:24px 0;background:#102840b3}
+strong{display:block;font-size:clamp(72px,18vw,126px);letter-spacing:-.08em;line-height:1.2;color:#8af3ef}
+p{color:#c1d7eb;margin:.65em 0}h2{font-size:23px;margin:.25em 0}#nearby{white-space:pre-line}summary{cursor:pointer;color:#87ebf2}#flags{color:#ffd48c}#decision{color:#ffdd85}
+</style>
+<header>❄ SnowDay <em>Intel</em></header><p id="district">Reading home snapshot…</p>
+<h2 id="decision"></h2><section><small id="date">School outlook</small><strong id="score">—</strong>
+<div>AMI or full closure · experimental</div><p id="trial"></p></section>
+<h2 id="station"></h2><p id="coverage"></p><p id="flags"></p><small id="updated"></small>
+<details><summary>Nearby districts · KSDK</summary>
+<p id="nearby"></p><p>Media listings are unverified. No listing does not confirm attendance.</p></details>
+<p>Verify attendance with the district. A missing notice does not establish an open day.</p>
+<script>
+const put=(k,v)=>document.getElementById(k).textContent=v;
+const time=t=>new Date(t).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" CT";
+async function refresh(){
+  try {
+    const r=await fetch("/api/snapshot",{signal:AbortSignal.timeout(6000),cache:"no-store"});
+    if(!r.ok)throw Error();
+    const s=await r.json();
+    put("district",s.district+" School District");
+    put("date",s.target+" · "+s.status);
+    put("decision",s.decision?s.decision.day+" · "+s.decision.status:"");
+    put("score",s.probability==null?"—":s.probability+"%");
+    put("trial",s.provisional==null?"":"Provisional model · "+s.provisional+"%");
+    put("station",s.station?Math.round(s.station.temperatureF)+"°F · "+s.station.name+" · "+time(s.station.observedAt):"");
+    put("coverage",s.coverage?s.coverage.responding+" of "+s.coverage.total+" closure feeds · "+s.coverage.roads+" timed road reports":"");
+    put("nearby",(s.regional||[]).map(x=>x.name+" · "+x.status).join("\n")||"Regional listing unavailable");
+    put("flags",s.flags.join(" · "));put("updated","Snapshot · "+time(s.asOf));
+  }catch{
+    for(const key of ["trial","decision","station","coverage","flags","updated","nearby"])put(key,"");
+    put("date","Offline · retrying");put("score","—");
+  }
+}
+refresh();setInterval(refresh,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+</script></html>

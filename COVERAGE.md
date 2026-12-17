@@ -1,0 +1,9 @@
+# Francis Howell geographic coverage
+
+Checked December 13, 2026. Run `node coverage.mjs` to regenerate [fhsd-coverage.geojson](fhsd-coverage.geojson) from [Census TIGERweb unified school districts](https://tigerweb.geo.census.gov/arcgis/rest/services/Generalized_ACS2025/School/MapServer/5) and the public MoDOT [numbered](https://mapsonline.modot.mo.gov/arcgis/rest/services/BaseMap/RoadsDynamic/MapServer/3) and [lettered](https://mapsonline.modot.mo.gov/arcgis/rest/services/BaseMap/RoadsDynamic/MapServer/4) highway layers.
+
+The file contains a January 2025 generalized Census polygon for district 2928950, four weather points and route overlap flags. New Melle, Defiance and Weldon Spring fall inside that polygon. The St. Charles point at 38.7881, −90.4974 lies outside and serves as a regional comparator. The polygon is too coarse for individual address or attendance eligibility decisions.
+
+At least one MoDOT vertex on each of D, DD and 94 falls inside the polygon. The live [winter report](https://traveler.modot.org/tisreport) covers only the selected stretches of those highways. Conditions can vary within each stretch and on local feeder roads. No verified bus itineraries, plow activity, pavement readings or county road conditions are supplied by this check. Reports expire after two hours by local policy. The dashboard may retain the expired status for context while scoring it as unknown.
+
+The [district calendar](https://www.fhsdschools.org/about/calendar) in calendar.mjs records both published school years from August 2026 through May 2028. For reviewed calendar changes, add `data/fhsd-calendar.csv` and restart the server. Use the exact header `date,status,reason,source`, ISO school date, one of `off`, `school`, `partial` or `makeup`, a comma-free reason and an HTTPS source. Weather outcomes belong in the decision log. Future changes to calendars or AMI rules require district verification.

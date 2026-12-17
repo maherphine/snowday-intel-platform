@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>SnowDay Intel · Storm simulator</title><link rel="stylesheet" href="./style.css">
+<script type="module" src="./demo.mjs"></script></head>
+<body><main>
+<header><strong>❄ &nbsp; SnowDay Intel</strong><span>Synthetic demo</span></header>
+<nav aria-label="Storm scenario"><button>Light snow</button><button>Winter storm</button><button>Freezing rain</button></nav>
+<section><div id="sky"></div><div class="hero">
+<div><small>North Valley &nbsp; / &nbsp; 6 AM</small><h1 id="weather"></h1><div id="conditions"></div></div>
+<div aria-live="polite"><small>Closure estimate</small><b id="estimate"></b><div>Experimental · Uncalibrated</div></div>
+</div></section>
+<article><div><small>Transport</small><h2 id="route"></h2><p id="note"></p><label><input id="rural" type="checkbox" checked> Include rural exposure</label></div>
+<div><small>Scenario weights</small><div id="weights"></div></div></article>
+<footer>Illustrative inputs only · No official school or travel information &nbsp; <a href="https://github.com/maherphine/snowday-intel-platform">Explore the code ↗</a></footer>
+</main></body></html>
