@@ -25,7 +25,8 @@ jobs:
         run: |
           docker build -t snowday-demo .
           docker run -d --name snowday -p 127.0.0.1:8080:8080 snowday-demo
-          curl --retry 6 --retry-connrefused -fsS http://127.0.0.1:8080/ | grep 'Synthetic demo'
+          curl --retry 6 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8080/ -o /tmp/index.html
+          grep 'Synthetic demo' /tmp/index.html
           curl -fsS http://127.0.0.1:8080/scoring.mjs | grep 'function exposure'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/.env)" = 404
 
